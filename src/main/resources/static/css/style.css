@@ -1,0 +1,71 @@
+/*!
+ * Bootstrap v4.6.2 (https://getbootstrap.com/)
+ * Copyright 2011-2022 The Bootstrap Authors
+ * Copyright 2011-2022 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ */
+.navbar {
+  padding: 0 10px;
+  background-color: #ffffff;
+  color: #333333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.icon-dark {
+  color: grey;
+  font-size: 20px;
+}
+
+.message {
+  position: absolute;
+  top: 40px;
+  right: 5px;
+  font-size: 14px;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  width: 200px;
+  padding: 8px;
+  text-indent: 25px;
+  border: 2px solid #d6d4d4;
+  border-radius: 20px;
+}
+
+.search input:focus {
+  box-shadow: none;
+  border: 1px solid grey;
+}
+
+.search .fa-search {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+}
+
+.search button {
+  padding: 8px 12px;
+  color: #ffffff;
+  border: none;
+  background-color: #007bff;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.size-select {
+  width: 100px;
+  font-size: 16px;
+  padding: 6px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  outline: none;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Page</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<form action="register.php" method="post">
+    <h2>Register</h2>
+    <label for="username">
+        Username:
+    </label>
+    <input type="text"
+           id="username"
+           name="username"
+           placeholder="Enter your username" required>
+
+    <label for="password">
+        Password:
+    </label>
+    <input type="password"
+           id="password"
+           name="password"
+           placeholder="Enter your password" required>
+
+    <label for="confirm_password">
+        Confirm Password:
+    </label>
+    <input type="password"
+           id="confirm_password"
+           name="confirm_password"
+           placeholder="Confirm your password" required>
+
+    <div class="wrap">
+        <button type="submit">
+            Submit
+        </button>
+    </div>
+    <a href="/">Navigate to main</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <title> Radem </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+    <!-- JavaScript -->
+    <script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container-fluid">
+    <h2 class="text-center">[[${pageTitle}]] </h2>
+
+    <div class="my-3">
+        <form th:action="@{/abonnes/save}" method="post" enctype="multipart/form-data" th:object="${abonne}"
+              style="max-width: 550px; margin: 0 auto;">
+
+            <input type="hidden" th:field="*{idAb}" />
+            <input type="hidden" th:field="*{etude.idEtd}" />
+
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label" for="police">Police</label>
+                <div class="col-sm-9">
+                    <input type="text" th:field="*{police}" minlength="2" maxlength="256" class="form-control"
+                           id="police" name="police" />
+                </div>
+              </div>
+
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="nom">Nom Abonne</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{nom}" required minlength="2" maxlength="128" class="form-control"
+                               id="nom" name="nom" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="prenom">Prenom Abonne</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{prenom}" minlength="2" maxlength="256" class="form-control"
+                               id="prenom" name="prenom" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="adress">Adresse Abonne</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{adress}" minlength="2" maxlength="256" class="form-control"
+                               id="adress" name="adress" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="cin">CIN Abonne</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{cin}" minlength="2" maxlength="256" class="form-control"
+                               id="cin" name="cin" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="tournée">Tournée</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{tournée}" minlength="2" maxlength="256" class="form-control"
+                               id="tournée" name="tournée" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="Agence">Agence</label>
+                    <div class="col-sm-9">
+                        <select  th:field="*{agence}"  class="form-control"
+                               id="Agence" name="Agence">
+                            <option
+                                th:each="option : ${options}"
+                                th:value="${option.idAgc}"
+                                th:text="${option.nomAgc}"
+                                th:selected="${option.idAgc == (abonne.agence != null) ? abonne.agence.idAgc : null}"
+                            ></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label">Police Accorde Selon</label>
+                    <div class="col-sm-9">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="nouvelAbonnement" name="policeAccorde" value="nouvelAbonnement" checked>
+                            <label class="form-check-label" for="nouvelAbonnement">Nouvel Abonnement</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="ancienPolice" name="policeAccorde" value="ancienPolice">
+                            <label class="form-check-label" for="ancienPolice">Ancien Police</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group row" id="formGroupNumtrvl" style="display:none;">
+                    <label class="col-sm-3 col-form-label" for="numeroTrv">Numero Travail</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{etude.numeroTrv}" minlength="2" maxlength="256" class="form-control"
+                               id="numeroTrv" name="numeroTrv" />
+                    </div>
+                </div>
+
+                <div class="form-group row" id="formGroupAncienPolice" style="display:none;">
+                    <label class="col-sm-3 col-form-label" for="anciennPolice">Ancien Police</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{etude.abonne.police}" minlength="2" maxlength="256" class="form-control"
+                               id="anciennPolice" name="anciennPolice" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="calibreDisj">Calibre Disjoncteur</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{etude.calibreDisj}" minlength="2" maxlength="256" class="form-control"
+                               id="calibreDisj" name="calibreDisj" />
+                    </div>
+                </div>
+
+
+
+
+                <div class="text-center">
+                    <input type="submit" value="Save" class="btn btn-primary btn-sm mr-2" />
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- JavaScript at the end of the body -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#btnCancel").on("click", function () {
+            window.location = "[[@{/abonnes}]]";
+        });
+ // Vérifier si numtrvl est déjà rempli au chargement de la page
+        var numtrvlVal = $('#numeroTrv').val().trim();
+        if (numtrvlVal !== '') {
+            $('#formGroupNumtrvl').show();
+            $('#nouvelAbonnement').prop('checked', true);
+        }
+
+        // Vérifier si ancienPolice est déjà rempli au chargement de la page
+        var ancienPoliceVal = $('#anciennPolice').val().trim();
+        if (ancienPoliceVal !== '') {
+            $('#formGroupAncienPolice').show();
+            $('#ancienPolice').prop('checked', true);
+        }
+
+         $('input[type=radio][name=policeAccorde]').change(function() {
+            if (this.value === 'nouvelAbonnement') {
+                $('#formGroupNumtrvl').show();
+                $('#formGroupAncienPolice').hide();
+            } else if (this.value === 'ancienPolice') {
+                $('#formGroupNumtrvl').hide();
+                $('#formGroupAncienPolice').show();
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>

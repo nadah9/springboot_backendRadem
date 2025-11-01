@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0" />
+    <title> Radem </title>
+
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container-fluid">
+    <h2 class="text-center">[[${pageTitle}]]</h2>
+
+    <div class="my-3">
+        <form th:action="@{/mvtcpt/save}" method="post" enctype="multipart/form-data" th:object="${mvtcpt}"
+              style="max-width: 550px; margin: 0 auto">
+
+            <input type="hidden" th:field="*{idMc}" />
+            <input type="hidden" th:field="*{abonne.idAb}" />
+
+            <div class="p-3">
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="numeroCompt"> Numero compteur</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{numeroCompt}" required minlength="2" maxlength="128" class="form-control"
+                               id="numeroCompt" name="numeroCompt"/>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="dateMouvmnt">Date</label>
+                    <div class="col-sm-9">
+                        <input type="date" th:field="*{dateMouvmnt}" minlength="2" maxlength="256" class="form-control"
+                               id="dateMouvmnt" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="indexMvt">Index</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{indexMvt}" minlength="2" maxlength="256" class="form-control"
+                               id="indexMvt" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="type">Type</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{type}" minlength="2" maxlength="256" class="form-control"
+                               id="type" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label" for="observation">Observation</label>
+                    <div class="col-sm-9">
+                        <input type="text" th:field="*{observation}" minlength="2" maxlength="256" class="form-control"
+                               id="observation" />
+                    </div>
+                </div>
+
+
+                <div class="text-center">
+                    <input type="submit" value="Save" class="btn btn-primary btn-sm mr-2" />
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+      $("#btnCancel").on("click", function () {
+        window.location = "[[@{/mvtcpt}]]";
+      });
+    });
+</script>
+
+</body>
+
+</html>

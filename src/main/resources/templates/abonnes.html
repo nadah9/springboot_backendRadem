@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <title>Radem</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+          integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- JavaScript -->
+    <script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container-fluid py-4">
+
+    <!-- Success Message -->
+    <div th:if="${message != null}" class="alert alert-success alert-dismissible fade show text-center" role="alert">
+        [[${message}]]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <!-- Search Form -->
+    <div class="my-3">
+        <form th:action="@{/abonnes}" id="searchForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-search"></i></span>
+                        </div>
+                        <input id="keyword" type="search" name="keyword" th:value="${keyword}" required
+                               class="form-control" placeholder="Entrer keyword">
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-secondary">Rechercher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-1">
+                    <button id="btnClear" class="btn btn-info btn-block">Clear</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Abonnes List -->
+    <div th:if="${abonnes.size() > 0}">
+        <div th:each="abonne : ${abonnes}" class="card my-3">
+            <div class="card-body">
+                <div class="row mb-2">
+                    <div class="col">
+                        <h4 class="font-weight-bold text-primary">Abonne</h4>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">id:</div>
+                            <div class="col">[[${abonne.idAb}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">Police:</div>
+                            <div class="col">[[${abonne.police}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">Nom:</div>
+                            <div class="col">[[${abonne.nom}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">Prenom:</div>
+                            <div class="col">[[${abonne.prenom}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">Adress:</div>
+                            <div class="col">[[${abonne.adress}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">CIN:</div>
+                            <div class="col">[[${abonne.cin}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">Tournée:</div>
+                            <div class="col">[[${abonne.tournée}]]</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-2 font-weight-bold">NomAgc:</div>
+                            <div class="col">[[${abonne.agence.nomAgc}]]</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <h4 class="font-weight-bold text-primary">Etude</h4>
+
+                        <!-- Phrase "Accordé selon:" -->
+                        <div class=" row mb-2">
+                            <div class="col-4 font-weight-bold">Police accordée selon:</div>
+                            <div class="col" th:if="${abonne.etude.numeroTrv != ''}">Nouvel abonnement</div>
+                            <div class="col" th:if="${abonne.etude.abonne != null}" >Ancien police </div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-3 font-weight-bold">NumTrvl:</div>
+                            <div class="col" th:if="${abonne.etude.numeroTrv != null}" th:text="${abonne.etude.numeroTrv}"></div>
+                            <div class="col" th:unless="${abonne.etude.numeroTrv != null}"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-3 font-weight-bold">Ancien Police:</div>
+                            <div class="col"
+                                 th:if="${abonne.etude.abonne != null && abonne.etude.abonne.police != null}"
+                                 th:text="${abonne.etude.abonne.police}"></div>
+                            <div class="col"
+                                 th:unless="${abonne.etude.abonne != null && abonne.etude.abonne.police != null}"></div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-3 font-weight-bold">Calibre Disj:</div>
+                            <div class="col">[[${abonne.etude.calibreDisj}]]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit and Delete Links -->
+                <div class="row mt-3">
+                    <div class="col" sec:authorize="hasRole('ROLE_ADMIN')">
+                        <a th:href="@{'/abonnes/' + ${abonne.idAb}}" class="btn btn-primary btn-sm"
+                           title="Edit this abonne"><i class="fas fa-pen"></i> Editer </a>
+                        <a th:href="@{'/abonnes/delete/' + ${abonne.idAb}}" th:data-abonne-title="${abonne.nom}"
+                           class="btn btn-danger btn-sm ml-2 btn-delete" title="Delete this abonne"><i class="fas fa-trash-alt"></i> supprimer</a>
+                        <a th:href="@{'/mvtcpt/new/' + ${abonne.idAb}}" class="btn btn-success btn-sm ml-2"
+                           title="add movement"><i class="fas fa-plus"></i> ajouter Mouvement</a>
+                    </div>
+                </div>
+
+                <!-- Mouvements Comptables Table -->
+                <div class="row mt-3" th:if="${abonne.mvtCpt.size() > 0}">
+                    <div class="col" >
+                        <table class="table table-hover">
+                            <thead class="thead-light">
+                            <tr>
+                                <th scope="col">idMc</th>
+                                <th scope="col">numeroCompt</th>
+                                <th scope="col">dateMouvmnt</th>
+                                <th scope="col">indexMvt</th>
+                                <th scope="col">type</th>
+                                <th scope="col">observation</th>
+                                <th scope="col" sec:authorize="hasRole('ROLE_ADMIN')">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="mvtcpt : ${abonne.mvtCpt}">
+                                <td th:text="${mvtcpt.idMc}"></td>
+                                <td th:text="${mvtcpt.numeroCompt}"></td>
+                                <td th:text="${mvtcpt.dateMouvmnt}"></td>
+                                <td th:text="${mvtcpt.indexMvt}"></td>
+                                <td th:text="${mvtcpt.type}"></td>
+                                <td th:text="${mvtcpt.observation}"></td>
+                                <td sec:authorize="hasRole('ROLE_ADMIN')">
+                                    <a th:href="@{'/mvtcpt/' + ${mvtcpt.idMc}}" class="btn btn-primary btn-sm"
+                                       title="Edit this mouvement"><i class="fas fa-pen"></i> editer</a>
+                                    <a th:href="@{'/mvtcpt/delete/' + ${mvtcpt.idMc}}" th:data-mvtcpt-title="${mvtcpt.numeroCompt}"
+                                       class="btn btn-danger btn-sm ml-2 btn-delete" title="Delete this mouvement"><i class="fas fa-trash-alt"></i> supprimer</a>
+                                </td>
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div th:unless="${abonnes.size() > 0}" class="text-center">
+        <span>No abonne found!</span>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Pagination" th:if="${totalPages > 0}">
+        <ul class="pagination justify-content-center mt-4">
+            <li class="page-item disabled" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a class="page-link" th:replace="fragments/paging :: paging(1, '<<', 'First Page')"></a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a class="page-link" th:replace="fragments/paging :: paging(${currentPage - 1}, 'Prev', 'Previous Page')"></a>
+            </li>
+            <li class="page-item disabled" th:if="${currentPage - 2 > 1}">
+                <span class="page-link">...</span>
+            </li>
+            <li class="page-item" th:classappend="${page == currentPage} ? 'active'" th:each="page : ${#numbers.sequence(currentPage > 2 ? currentPage - 2 : 1, currentPage + 2 < totalPages ? currentPage + 2 : totalPages)}">
+                <a class="page-link" th:replace="fragments/paging :: paging(${page}, ${page}, 'Page ' + ${page})"></a>
+            </li>
+            <li class="page-item disabled" th:if="${currentPage + 2 < totalPages}">
+                <span class="page-link">...</span>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a class="page-link" th:replace="fragments/paging :: paging(${currentPage + 1}, 'Next', 'Next Page')"></a>
+            </li>
+            <li class="page-item disabled" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a class="page-link" th:replace="fragments/paging :: paging(${totalPages}, '>>', 'Last Page')"></a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Delete Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <span id="confirmText"></span>
+            </div>
+            <div class="modal-footer">
+                <a id="yesBtn" class="btn btn-danger">Yes</a>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- JavaScript to Clear Form -->
+<script type="text/javascript">
+    document.getElementById("btnClear").addEventListener("click", function () {
+        document.getElementById("keyword").value = "";
+        document.getElementById("searchForm").submit();
+    });
+
+</script>
+
+</body>
+</html>
